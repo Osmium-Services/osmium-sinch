@@ -22,6 +22,7 @@ class SinchConfig
     ];
     public const DEFAULT_REGION = 'eu';
 
+    /** @var ?\stdClass */
     private static ?object $config = null;
     private static string $configPath = 'app/config/services/sinch.json.php';
 
@@ -29,6 +30,8 @@ class SinchConfig
      * Falls back to defaults (disabled, no credentials) if the config file is
      * missing, so installing this service stays inert until someone visits
      * its settings page and saves credentials.
+     *
+     * @return \stdClass
      */
     public static function get(): object
     {
@@ -99,6 +102,7 @@ class SinchConfig
         return \preg_match(pattern: '/^\+[1-9]\d{6,14}$/', subject: $number) === 1;
     }
 
+    /** @return \stdClass */
     private static function defaults(): object
     {
         return (object) [

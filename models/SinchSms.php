@@ -86,6 +86,7 @@ class SinchSms
      * Success is HTTP 200 or 201 with a batch id. Failures carry a JSON body
      * of {code, text} (400 and 403) or a plain 401 for a bad token.
      *
+     * @param \stdClass $config
      * @return string "ok: <batch id>" or "error: <reason>"
      */
     public static function deliver(object $config, string $to, string $body): string
@@ -95,7 +96,7 @@ class SinchSms
         $curl = \curl_init($url);
         \curl_setopt_array($curl, [
             CURLOPT_POST => true,
-            CURLOPT_POSTFIELDS => \json_encode(['from' => (string) $config->sender, 'to' => [$to], 'body' => $body]),
+            CURLOPT_POSTFIELDS => (\json_encode(['from' => (string) $config->sender, 'to' => [$to], 'body' => $body]) ?: ''),
             CURLOPT_HTTPHEADER => [
                 'Content-Type: application/json',
                 'Authorization: Bearer ' . $config->apiToken,
